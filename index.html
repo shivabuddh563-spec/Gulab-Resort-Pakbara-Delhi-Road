@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gulab Resort | Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071410;
+      --card: #0d211b;
+      --gold: #e0b84c;
+      --gold-light: #f7df94;
+      --rose: #e11d48;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(224, 184, 76, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+
+    .top-bar {
+      background: linear-gradient(90deg, #9f1239, #be123c, #9f1239);
+      color: #fff;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      letter-spacing: 0.4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 20, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .emblem {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); font-size: 1.15rem;
+      background: radial-gradient(circle, #14362c 0%, #071410 100%);
+    }
+    .brand-title { font-size: 1.1rem; color: var(--gold-light); font-weight: 700; }
+    .brand-sub { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; }
+    .nav-btn {
+      background: var(--gold); color: #071410; text-decoration: none;
+      padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.82rem;
+    }
+
+    .hero {
+      padding: 50px 20px 42px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(224, 184, 76, 0.18), transparent 68%);
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #e0b84c, #f7df94);
+      color: #071410;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .section { padding: 40px 20px; max-width: 960px; margin: 0 auto; }
+    .sec-title { text-align: center; font-size: 1.5rem; color: var(--gold-light); margin-bottom: 6px; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 0.86rem; margin-bottom: 26px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 0.72rem; color: var(--gold); text-transform: uppercase;
+      letter-spacing: 1px; font-weight: 700; margin-bottom: 6px;
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 8px; color: #fff; }
+    .features { list-style: none; margin: 12px 0 18px; font-size: 0.85rem; color: var(--muted); }
+    .features li { margin-bottom: 6px; }
+    .features li::before { content: "🌹 "; font-size: 0.78rem; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .tag-rate { font-weight: 700; color: var(--gold-light); font-size: 0.92rem; }
+    .book-sm {
+      background: rgba(224, 184, 76, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .amenities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media(min-width: 640px) { .amenities { grid-template-columns: repeat(4, 1fr); } }
+    .amenity-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .amenity-box span { display: block; font-size: 1.35rem; margin-bottom: 4px; }
+
+    .booking-box {
+      background: linear-gradient(180deg, #0f261f 0%, #091713 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; color: var(--gold-light); margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #071410; color: #fff; font-size: 0.9rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #050f0c;
+    }
+    footer p { margin-bottom: 6px; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    🌹 Wedding & Party Season 2026–27 Bookings Open • Delhi
+  </div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="emblem">🌹</div>
+      <div>
+        <div class="brand-title brand-font">GULAB RESORT</div>
+        <div class="brand-sub">New Delhi • Luxury Venue</div>
+      </div>
+    </div>
+    <a href="#book" class="nav-btn">Book Now</a>
+  </header>
+
+  <section class="hero">
+    <div class="pill">Grand Weddings • Banquets • Luxury Stay</div>
+    <h1>Celebrate Royal Moments at <span>Gulab Resort</span>, Delhi</h1>
+    <p>Lush green wedding lawns, spacious AC banquet halls, luxury guest rooms, and custom catering conveniently located in Delhi.</p>
+    <div class="cta-group">
+      <a href="#book" class="btn-primary">Check Date on WhatsApp</a>
+      <a href="tel:+918800119168" class="btn-outline">📞 Call: +91 88001 19168</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title">Venues & Packages</h2>
+    <p class="sec-sub">Tailored arrangements for weddings, receptions, parties & comfortable stays</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="badge">Grand Celebrations</div>
+          <h3>Royal Wedding Lawn & Mandap</h3>
+          <ul class="features">
+            <li>Expansive Lush Green Lawn for 500–1500+ Guests</li>
+            <li>Custom Floral Stage, Lighting & Entry Decor</li>
+            <li>Dedicated Catering & Multi-Cuisine Dining Area</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="tag-rate">Custom Package</div>
+          <button class="book-sm" onclick="selectOccasion('Grand Wedding / Reception')">Inquire Date</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge">Indoor Luxury</div>
+          <h3>AC Banquet & Party Hall</h3>
+          <ul class="features">
+            <li>Ideal for Ring Ceremony, Tilak, Birthday & Haldi</li>
+            <li>Modern Sound, Chandelier Lighting & Seating</li>
+            <li>Full Power Backup & Dedicated Hospitality Staff</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="tag-rate">All-Season Venue</div>
+          <button class="book-sm" onclick="selectOccasion('Ring Ceremony / Party Hall')">Inquire Date</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge">Guest Comfort</div>
+          <h3>Luxury Rooms & Bridal Suite</h3>
+          <ul class="features">
+            <li>Well-Furnished AC Rooms for Baraat & Families</li>
+            <li>Modern Attached Washrooms & 24×7 Room Service</li>
+            <li>Prime Location & Large Parking Space in Delhi</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="tag-rate">Direct Tariff</div>
+          <button class="book-sm" onclick="selectOccasion('Luxury Room Booking')">Book Rooms</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 10px;">
+    <h2 class="sec-title">Resort Highlights</h2>
+    <p class="sec-sub">Everything you need for a hassle-free celebration in Delhi</p>
+    <div class="amenities">
+      <div class="amenity-box"><span>🌿</span>Spacious Green Lawn</div>
+      <div class="amenity-box"><span>🅿️</span>Large Valet Parking</div>
+      <div class="amenity-box"><span>🍽️</span>Premium Catering</div>
+      <div class="amenity-box"><span>⚡</span>24×7 Power Backup</div>
+    </div>
+  </section>
+
+  <section class="section" id="book">
+    <h2 class="sec-title">Instant Availability & Booking</h2>
+    <p class="sec-sub">Send your event or room details directly to Gulab Resort on WhatsApp</p>
+    <div class="booking-box">
+      <form onsubmit="sendWhatsAppBooking(event)">
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="guestName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label>Booking Purpose</label>
+          <select id="occasion">
+            <option value="Grand Wedding / Reception">Grand Wedding / Reception</option>
+            <option value="Ring Ceremony / Party Hall">Ring Ceremony / Party Hall</option>
+            <option value="Birthday / Family Function">Birthday / Family Function</option>
+            <option value="Luxury Room Booking">Luxury Room Booking</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Event / Check-In Date</label>
+            <input type="date" id="eventDate" required />
+          </div>
+          <div class="form-group">
+            <label>Approx. Guests / Rooms</label>
+            <input type="text" id="guestCount" placeholder="e.g. 300 Guests / 5 Rooms" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px; font-size: 1rem;">
+          Send Inquiry on WhatsApp →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p class="brand-font" style="color: var(--gold-light); font-size: 1.1rem;">GULAB RESORT</p>
+    <p>Delhi, India</p>
+    <p>📞 <a href="tel:+918800119168">+91 88001 19168</a></p>
+    <p style="margin-top: 12px; font-size: 0.75rem; opacity: 0.7;">© 2026 Gulab Resort Delhi. Direct Booking Portal.</p>
+  </footer>
+
+  <script>
+    function selectOccasion(type) {
+      document.getElementById('occasion').value = type;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendWhatsAppBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const occasion = document.getElementById('occasion').value;
+      const date = document.getElementById('eventDate').value;
+      const count = document.getElementById('guestCount').value.trim();
+
+      const msg = `Namaste Gulab Resort (Delhi)! 🌹%0A%0AI would like to check availability and package details:%0A• *Name:* ${encodeURIComponent(name)}%0A• *Event / Booking:* ${encodeURIComponent(occasion)}%0A• *Date:* ${date}%0A• *Guests / Rooms:* ${encodeURIComponent(count)}%0A%0APlease share availability and quotation.`;
+
+      window.open(`https://wa.me/918800119168?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
